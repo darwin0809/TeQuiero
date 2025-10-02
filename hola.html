@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texto que rebota</title>
+    <style>
+        #movible {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 2rem;
+            color: #0078d7;
+            user-select: none;
+        }
+        body {
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="movible">¡Hola, stef corazoncito de mi vida
+        
+    </div>
+    <script>
+        const texto = document.getElementById('movible');
+        let x = 0, y = 0;
+        let dx = 2, dy = 2;
+
+        function moverTexto() {
+            const ancho = window.innerWidth - texto.offsetWidth;
+            const alto = window.innerHeight - texto.offsetHeight;
+
+            x += dx;
+            y += dy;
+
+            if (x <= 0 || x >= ancho) dx *= -1;
+            if (y <= 0 || y >= alto) dy *= -1;
+
+            texto.style.left = x + 'px';
+            texto.style.top = y + 'px';
+
+            requestAnimationFrame(moverTexto);
+        }
+
+        moverTexto();
+    </script>
+</body>
+</html>

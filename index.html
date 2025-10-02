@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="titulo">Te quiero!</h1>
+
+    <button id="boton">Click Me!</button>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heart_coraz%C3%B3n.svg/250px-Heart_coraz%C3%B3n.svg.png" alt="">
+</body>
+
+<style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111111;
+    }
+
+    h1 {
+      font-size: 3rem;
+      display: flex;
+      gap: 5px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      color: aliceblue;
+    }
+
+    h1 span {
+      display: inline-block;
+      position: relative;
+      animation: mover 2s infinite alternate;
+    }
+    #boton {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #e72806;
+      color: rgb(255, 255, 255);
+      transition: background-color 0.3s ease;
+      
+      margin-left: 20px;
+      position: relative;
+
+    }
+
+    @keyframes mover {
+      from {
+        transform: rotate(-360deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+</style>
+
+
+<script>
+    const h1 = document.getElementById("titulo");
+    const texto = h1.textContent;
+    h1.textContent = "";
+
+    // Separar letras y aplicar retraso en la animación
+    texto.split("").forEach((letra, i) => {
+      const span = document.createElement("span");
+      span.textContent = letra;
+      span.style.animationDelay = `${i * 2}s`;
+      h1.appendChild(span);
+    });
+</script>
+</html>
